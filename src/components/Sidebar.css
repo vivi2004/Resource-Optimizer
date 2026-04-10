@@ -153,3 +153,69 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
+
+/* Tablet and Mobile Responsiveness */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .sidebar-header {
+    margin-bottom: 0;
+  }
+  
+  .sidebar-header h2 {
+    display: none; /* Hide text on very small screens to save space */
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .nav-item {
+    padding: 0.5rem;
+    justify-content: center;
+  }
+  
+  .nav-item span {
+    display: none; /* Hide labels, show only icons */
+  }
+
+  .sidebar-footer {
+    border-top: none;
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .user-details {
+    display: none; /* Hide user name string */
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    background: var(--bg-sidebar);
+    border-top: 1px solid var(--border-color);
+    border-bottom: none;
+  }
+  .sidebar-header, .sidebar-footer {
+    display: none; /* Clean bottom nav layout */
+  }
+  .sidebar-nav {
+    width: 100%;
+    justify-content: space-around;
+  }
+}
+

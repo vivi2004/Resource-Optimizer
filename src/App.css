@@ -226,3 +226,43 @@
   transform: scale(1.01);
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
+
+/* Tablet and Mobile Responsiveness */
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+  
+  .main-content {
+    padding: 1.5rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Make the 2-column chart grid stack on mobile */
+  .dashboard-page > div:last-child {
+    grid-template-columns: 1fr !important; 
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 1rem;
+    padding-bottom: 80px; /* Space for the bottom navigation bar */
+  }
+
+  .metric-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .table td, .table th {
+    padding: 1rem 0.5rem;
+    font-size: 0.85rem;
+  }
+}
+
