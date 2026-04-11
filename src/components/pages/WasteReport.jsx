@@ -21,9 +21,11 @@ const WasteReport = ({ calcData }) => {
           <h1 className="page-title">Waste Report</h1>
           <p className="page-subtitle">Detailed breakdown of underutilized resources</p>
         </div>
-        <button className="btn btn-primary" onClick={handlePrint}>
-          <Printer size={16} /> Print Report
-        </button>
+        <div className="header-actions">
+          <button className="btn btn-primary" onClick={handlePrint}>
+            <Printer size={16} /> Print Report
+          </button>
+        </div>
       </div>
 
       <div className="report-container" style={{ backgroundColor: '#fff', color: '#000', padding: '3rem', borderRadius: 'var(--radius-lg)' }}>
@@ -32,7 +34,7 @@ const WasteReport = ({ calcData }) => {
           <p style={{ color: '#666' }}>Generated automatically by OptiSaaS</p>
         </div>
         
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '3rem' }}>
+        <div className="md-flex-col" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '3rem' }}>
           <div>
             <p style={{ color: '#666', fontSize: '0.875rem' }}>Total Monthly Waste</p>
             <p style={{ fontSize: '2rem', fontWeight: 700, color: '#e63946' }}>{formatCurrency(calcData.totalWasteMonthly)}</p>
@@ -51,7 +53,8 @@ const WasteReport = ({ calcData }) => {
           Itemized Waste Breakdown
         </h3>
         
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', color: '#333' }}>
+        <div className="table-container">
+          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', color: '#333' }}>
           <thead>
             <tr style={{ borderBottom: '2px solid #ccc' }}>
               <th style={{ padding: '0.75rem', fontWeight: 600 }}>Tool</th>
@@ -76,6 +79,7 @@ const WasteReport = ({ calcData }) => {
             ))}
           </tbody>
         </table>
+        </div>
         
         <div style={{ marginTop: '4rem', color: '#888', fontSize: '0.875rem', textAlign: 'center' }}>
           This report is strictly confidential. Data calculated based on current seat allocations vs active usage over the last 30 days.

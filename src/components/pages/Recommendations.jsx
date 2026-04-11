@@ -36,7 +36,7 @@ const Recommendations = ({ recommendations, appliedRecs, setAppliedRecs, calcDat
           <h1 className="page-title">Recommendations</h1>
           <p className="page-subtitle">Actionable insights to reduce waste and optimize spend</p>
         </div>
-        <div style={{ textAlign: 'right' }}>
+        <div className="header-actions" style={{ textAlign: 'right' }}>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>Potential Savings</p>
           <p style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--accent-success)' }}>
             {formatCurrency(calcData.potentialSavingsMonthly)} / mo
@@ -53,7 +53,7 @@ const Recommendations = ({ recommendations, appliedRecs, setAppliedRecs, calcDat
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' }}>
         {recommendations.map(rec => {
           const isApplied = appliedRecs.includes(rec.id);
           

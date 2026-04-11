@@ -244,9 +244,20 @@
     margin-bottom: 2rem;
   }
 
-  /* Make the 2-column chart grid stack on mobile */
-  .dashboard-page > div:last-child {
+  /* Responsive utility classes */
+  .md-grid-1 {
     grid-template-columns: 1fr !important; 
+  }
+  
+  .md-flex-col {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+  }
+
+  .header-actions {
+    text-align: left !important;
+    margin-top: 0.5rem;
   }
 }
 
