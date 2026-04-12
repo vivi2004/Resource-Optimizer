@@ -22,7 +22,23 @@ const Dashboard = ({ calcData, companyData }) => {
         </div>
       </div>
 
-      <div className="metric-cards-grid">
+      {calcData.subscriptions.length === 0 ? (
+        <div className="card" style={{ textAlign: 'center', padding: '4rem', marginTop: '2rem' }}>
+          <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>👋</div>
+          <h2>Welcome to your Optimizer!</h2>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', marginTop: '0.5rem' }}>
+            Your dashboard is currently empty. Start by adding your company's SaaS tools to see real-time insights, waste analysis, and AI recommendations.
+          </p>
+          <button 
+            className="btn btn-primary" 
+            onClick={() => setCurrentPage('subscriptions')}
+          >
+            Go to Subscriptions to Add Tools
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="metric-cards-grid">
         <div className="card metric-card danger">
           <div className="metric-card-header">
             <span className="metric-card-title">Monthly Waste</span>
@@ -107,6 +123,8 @@ const Dashboard = ({ calcData, companyData }) => {
         </div>
 
       </div>
+        </>
+      )}
     </div>
   );
 };

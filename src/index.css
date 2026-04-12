@@ -1,39 +1,39 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap');
 
 :root {
-  /* Ultra-Modern AI-inspired Palette */
-  --bg-main: #060608;
-  --bg-sidebar: rgba(10, 10, 12, 0.4);
-  --bg-card: rgba(20, 20, 24, 0.35);
-  --bg-card-hover: rgba(26, 26, 32, 0.5);
+  /* Minimalist Enterprise SaaS Palette */
+  --bg-main: #F8FAFC;
+  --bg-sidebar: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F1F5F9;
   
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-highlight: rgba(255, 255, 255, 0.15);
+  --border-color: #E2E8F0;
+  --border-highlight: #CBD5E1;
 
-  --text-primary: #FFFFFF;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
 
-  /* Google AI / Stitch inspired vibrant gradients */
-  --accent-primary: #6366f1;
-  --accent-secondary: #c084fc;
-  --accent-tertiary: #ec4899;
+  /* Classic Navy and Accent Violet */
+  --accent-primary: #0F172A; /* Navy for primary buttons */
+  --accent-secondary: #8B5CF6; /* Violet */
+  --accent-tertiary: #6366F1;
   
   --accent-success: #10B981; 
   --accent-warning: #F59E0B; 
   --accent-danger: #EF4444; 
 
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.1);
-  --shadow-md: 0 8px 32px 0 rgb(0 0 0 / 0.2);
-  --shadow-glow: 0 0 20px 0 rgba(99, 102, 241, 0.2);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-glow: none;
   
   --radius-md: 12px;
   --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-xl: 24px; /* Using rounded-3xl style for cards */
   --radius-full: 9999px;
 
-  --transition-fast: 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-normal: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 150ms ease-out;
+  --transition-normal: 250ms ease-out;
 }
 
 * {
@@ -72,27 +72,7 @@ button {
   font-size: 14px;
 }
 
-/* Beautiful Animated Background (Aurora effect) */
-.app-container::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: 
-    radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 80% 80%, rgba(192, 132, 252, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
-  z-index: -1;
-  pointer-events: none;
-  animation: bgPulse 20s ease-in-out infinite alternate;
-}
-
-@keyframes bgPulse {
-  0% { transform: scale(1) translate(0, 0); }
-  100% { transform: scale(1.1) translate(2%, 2%); }
-}
+/* Removed custom background gradients */
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
@@ -103,11 +83,11 @@ button {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--border-color);
   border-radius: var(--radius-full);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--border-highlight);
 }
 
 /* Glassmorphism utilities */
@@ -139,10 +119,7 @@ button {
   animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Gradient Text for special AI components */
+/* Clean Header Text for special components */
 .text-gradient {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--accent-primary);
 }

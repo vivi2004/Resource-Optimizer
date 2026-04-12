@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutDashboard, CreditCard, AlertCircle, FileText } from 'lucide-react';
+import { LayoutDashboard, CreditCard, AlertCircle, FileText, LogOut } from 'lucide-react';
 import './Sidebar.css';
 
 const navItems = [
@@ -9,7 +9,7 @@ const navItems = [
   { id: 'waste_report', label: 'Waste Report', icon: FileText },
 ];
 
-const Sidebar = ({ currentPage, setCurrentPage }) => {
+const Sidebar = ({ currentPage, setCurrentPage, onLogout, companyName }) => {
   return (
     <div className="sidebar">
       <div className="sidebar-header">
@@ -36,11 +36,14 @@ const Sidebar = ({ currentPage, setCurrentPage }) => {
       
       <div className="sidebar-footer">
         <div className="user-profile">
-          <div className="avatar">JD</div>
+          <div className="avatar">{(companyName || 'C')[0].toUpperCase()}</div>
           <div className="user-details">
-            <p className="user-name">Jane Doe</p>
-            <p className="user-role">IT Admin</p>
+            <p className="user-name">{companyName}</p>
+            <p className="user-role">SaaS Admin</p>
           </div>
+          <button className="logout-btn" onClick={onLogout} title="Logout">
+            <LogOut size={16} />
+          </button>
         </div>
       </div>
     </div>

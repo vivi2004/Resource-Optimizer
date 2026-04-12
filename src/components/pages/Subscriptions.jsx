@@ -1,5 +1,6 @@
-import React from 'react';
-import { X, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
+import { X, Sparkles, Plus, AppWindow } from 'lucide-react';
 
 const formatCurrency = (value) => 
   new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
@@ -20,22 +21,88 @@ const UtilGauge = ({ rate }) => {
   );
 };
 
+const AddToolModal = ({ onClose, token, fetchSubscriptions }) => {
+  const [formData, setFormData] = useState({ name: '', category: '', seats: '', active: '', costPerSeat: '', logo: '' });
+  const [loading, setLoading] = useState(false);
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const res = await fetch('/api/subscriptions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({
+          ...formData,
+          seats: Number(formData.seats),
+          active: Number(formData.active),
+          costPerSeat: Number(formData.costPerSeat)
+        })
+      });
+      if(res.ok) {
+        await fetchSubscriptions();
+        onClose();
+      }
+    } catch (err) {}
+    setLoading(false);
+  };
+
+  return createPortal(
+    <div className="modal-overlay">
+      <div className="card add-tool-card" style={{ width: '550px', maxWidth: '100%', position: 'relative', margin: 'auto' }}>
+        <button onClick={onClose} style={{ position: 'absolute', top: '1.5rem', right: '1.5rem', color: 'var(--text-secondary)' }}><X size={20} /></button>
+        <h2 style={{ marginBottom: '1.5rem' }}>Add New Tool</h2>
+        <form onSubmit={onSubmit} className="auth-form" style={{ gap: '1rem' }}>
+          <div className="form-group">
+            <label>Tool Name</label>
+            <input required type="text" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} placeholder="e.g. Figma" />
+          </div>
+          <div className="form-group">
+            <label>Category</label>
+            <input required type="text" value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} placeholder="e.g. Design" />
+          </div>
+          <div className="md-grid-1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div className="form-group">
+              <label>Total Seats</label>
+              <input required type="number" min="1" value={formData.seats} onChange={e => setFormData({...formData, seats: e.target.value})} />
+            </div>
+            <div className="form-group">
+              <label>Active Seats</label>
+              <input required type="number" min="0" value={formData.active} onChange={e => setFormData({...formData, active: e.target.value})} />
+            </div>
+          </div>
+          <div className="form-group">
+            <label>Cost / Seat / Month ($)</label>
+            <input required type="number" min="0" value={formData.costPerSeat} onChange={e => setFormData({...formData, costPerSeat: e.target.value})} />
+          </div>
+          <div className="form-group">
+            <label>Logo Emoji</label>
+            <input type="text" value={formData.logo} onChange={e => setFormData({...formData, logo: e.target.value})} placeholder="🎨" />
+          </div>
+          <button type="submit" disabled={loading} className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }}>
+            {loading ? 'Adding...' : 'Add Subscription'}
+          </button>
+        </form>
+      </div>
+    </div>,
+    document.body
+  );
+};
+
 const ToolModal = ({ tool, onClose, showRec, setShowRec }) => {
   if (!tool) return null;
 
-  return (
-    <div className="modal-overlay" style={{
-      position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, 
-      backgroundColor: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)',
-      display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100
-    }}>
+  return createPortal(
+    <div className="modal-overlay">
       <div className="card" style={{ width: '500px', maxWidth: '90%', position: 'relative' }}>
         <button onClick={onClose} style={{ position: 'absolute', top: '1rem', right: '1rem', color: 'var(--text-secondary)' }}>
           <X size={20} />
         </button>
         
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-          <div style={{ fontSize: '2rem' }}>{tool.logo}</div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '48px', height: '48px', borderRadius: 'var(--radius-md)', background: 'var(--bg-main)', border: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
+            {tool.logo || <AppWindow size={24} strokeWidth={1.5} />}
+          </div>
           <div>
             <h2 style={{ fontSize: '1.25rem' }}>{tool.name} Review</h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>Category: {tool.category}</p>
@@ -73,61 +140,75 @@ const ToolModal = ({ tool, onClose, showRec, setShowRec }) => {
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
-const Subscriptions = ({ calcData, selectedTool, setSelectedTool, showRec, setShowRec }) => {
+const Subscriptions = ({ calcData, selectedTool, setSelectedTool, showRec, setShowRec, token, fetchSubscriptions }) => {
+  const [showAddModal, setShowAddModal] = useState(false);
+
   return (
     <div className="subscriptions-page">
-      <div className="page-header">
+      <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
           <h1 className="page-title">Subscriptions</h1>
           <p className="page-subtitle">Manage your SaaS portfolio and utilization</p>
         </div>
+        <button className="btn btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }} onClick={() => setShowAddModal(true)}>
+          <Plus size={16} /> Add Subscription
+        </button>
       </div>
 
       <div className="card table-container">
-        <table className="table" style={{ width: '100%', textAlign: 'left' }}>
-          <thead>
-            <tr>
-              <th>Tool</th>
-              <th>Category</th>
-              <th>Seats (Active/Total)</th>
-              <th>Utilization</th>
-              <th>Monthly Cost</th>
-              <th>Waste</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {calcData.subscriptions.map(tool => (
-              <tr key={tool.id}>
-                <td>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <span style={{ fontSize: '1.5rem' }}>{tool.logo}</span>
-                    <span style={{ fontWeight: 500 }}>{tool.name}</span>
-                  </div>
-                </td>
-                <td><span className="badge" style={{ background: 'var(--bg-card-hover)', color: 'var(--text-secondary)' }}>{tool.category}</span></td>
-                <td><span style={{ color: 'var(--text-secondary)' }}>{tool.active} / {tool.seats}</span></td>
-                <td><UtilGauge rate={tool.utilizationRate} /></td>
-                <td>{formatCurrency(tool.totalCostMonthly)}</td>
-                <td style={{ color: tool.wastedCostMonthly > 0 ? 'var(--accent-danger)' : 'var(--text-secondary)' }}>
-                  {tool.wastedCostMonthly > 0 ? formatCurrency(tool.wastedCostMonthly) : '-'}
-                </td>
-                <td>
-                  <button className="btn btn-outline" onClick={() => {
-                    setSelectedTool(tool);
-                    setShowRec(false);
-                  }}>
-                    Review
-                  </button>
-                </td>
+        {calcData.subscriptions.length === 0 ? (
+          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
+            <p>No subscriptions found. Start adding tools to analyze your portfolio.</p>
+          </div>
+        ) : (
+          <table className="table" style={{ width: '100%', textAlign: 'left' }}>
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th>Category</th>
+                <th>Seats (Active/Total)</th>
+                <th>Utilization</th>
+                <th>Monthly Cost</th>
+                <th>Waste</th>
+                <th>Action</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {calcData.subscriptions.map(tool => (
+                <tr key={tool.id}>
+                  <td>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                      <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', borderRadius: 'var(--radius-sm)', background: 'var(--bg-main)', border: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
+                        {tool.logo || <AppWindow size={18} strokeWidth={1.5} />}
+                      </span>
+                      <span style={{ fontWeight: 500 }}>{tool.name}</span>
+                    </div>
+                  </td>
+                  <td><span className="badge" style={{ background: 'var(--bg-card-hover)', color: 'var(--text-secondary)' }}>{tool.category}</span></td>
+                  <td><span style={{ color: 'var(--text-secondary)' }}>{tool.active} / {tool.seats}</span></td>
+                  <td><UtilGauge rate={tool.utilizationRate} /></td>
+                  <td>{formatCurrency(tool.totalCostMonthly)}</td>
+                  <td style={{ color: tool.wastedCostMonthly > 0 ? 'var(--accent-danger)' : 'var(--text-secondary)' }}>
+                    {tool.wastedCostMonthly > 0 ? formatCurrency(tool.wastedCostMonthly) : '-'}
+                  </td>
+                  <td>
+                    <button className="btn btn-outline" onClick={() => {
+                      setSelectedTool(tool);
+                      setShowRec(false);
+                    }}>
+                      Review
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
 
       {selectedTool && (
@@ -136,6 +217,14 @@ const Subscriptions = ({ calcData, selectedTool, setSelectedTool, showRec, setSh
           onClose={() => setSelectedTool(null)}
           showRec={showRec}
           setShowRec={setShowRec}
+        />
+      )}
+
+      {showAddModal && (
+        <AddToolModal 
+          onClose={() => setShowAddModal(false)} 
+          token={token} 
+          fetchSubscriptions={fetchSubscriptions} 
         />
       )}
     </div>
